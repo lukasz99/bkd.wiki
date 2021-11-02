@@ -29,8 +29,10 @@ Currently implemented methods (in pseudocode; see WSDL file for full specificati
        * dataset  - a single node to be submitted. If specified, ns/ac identifies the node to be 
                     updated or, if yet unused, to be created. missing ns/ac will result in creation
                     if a new node record.
-       * mode     - a flag ('mirror'/'add') specifying mode of operation. 'mirror' returns the 
-                    request with no operation performed, 'add' adds/updates a records.       
+       * mode     - a flag ('mirror'/'add'/'update') specifying mode of operation. 'mirror' returns the 
+                    request with no operation performed, 'add' adds a new record (or returns 
+                    the old one, if it already exists at the requested ns/ac), 'update' updates the old
+                    record providing it already exists at the requested ns/ac.        
 
 * `List<NodeType> setLink(DatasetType dataset, String mode)`
 
